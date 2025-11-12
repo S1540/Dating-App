@@ -1,0 +1,18 @@
+body {
+  background: linear-gradient(-45deg, #0f0f23, #1a0b2e, #16213e, #1a0b2e);
+  background-size: 800%;
+  animation: gradientShift 15s ease infinite;
+  color: #ffffff;
+}
+
+@keyframes gradientShift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
