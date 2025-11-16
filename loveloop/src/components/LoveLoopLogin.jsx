@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { Heart, Mail, Lock, Eye, EyeOff } from "lucide-react";
+import { useNavigate } from "react-router-dom";
 
 export default function LoveLoopLogin() {
   const [showPassword, setShowPassword] = useState(false);
@@ -8,6 +9,7 @@ export default function LoveLoopLogin() {
   const [rememberMe, setRememberMe] = useState(false);
   const [message, setMessage] = useState("");
   const [success, setSuccess] = useState(false);
+  const navigate = useNavigate();
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -32,6 +34,7 @@ export default function LoveLoopLogin() {
         setSuccess(true);
         setEmail("");
         setPassword("");
+        navigate("/home");
         setTimeout(() => setMessage(""), 3000);
       } else {
         setMessage(data.message);
